@@ -1,0 +1,40 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex, nofollow">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self' blob:; style-src 'self' 'unsafe-inline'; img-src 'self' blob: data:; media-src 'self' blob:; connect-src 'self' blob:; base-uri 'none'; form-action 'none'">
+<meta name="referrer" content="no-referrer">
+<title>Protected</title>
+<link rel="icon" href="data:,">
+<style>
+  :root { color-scheme: light dark; }
+  body.locked { margin: 0; min-height: 100vh; display: grid; place-items: center; font: 16px/1.5 system-ui, -apple-system, "Segoe UI", sans-serif;
+                background: #f9f9f7; color: #0b0b0b; }
+  @media (prefers-color-scheme: dark) { body.locked { background: #0d0d0d; color: #f0efec; } }
+  .lock { width: min(360px, 90vw); padding: 1.4rem 1.5rem; border: 1px solid rgba(127, 127, 127, 0.3); border-radius: 12px; }
+  .lock h1 { font-size: 1.2rem; margin: 0 0 0.8rem; }
+  .lock input[type=password] { width: 100%; box-sizing: border-box; font: inherit; padding: 0.45rem 0.6rem; border-radius: 6px;
+                               border: 1px solid rgba(127, 127, 127, 0.5); background: transparent; color: inherit; }
+  .lock label { display: flex; gap: 0.4rem; align-items: center; font-size: 0.9rem; margin: 0.7rem 0; }
+  .lock button { font: inherit; padding: 0.4rem 0.9rem; border-radius: 6px; border: 1px solid rgba(127, 127, 127, 0.5);
+                 background: rgba(127, 127, 127, 0.12); color: inherit; cursor: pointer; }
+  .lock .msg { min-height: 1.4em; font-size: 0.9rem; margin-top: 0.6rem; }
+  .lock .msg.err { color: #d03b3b; }
+  .forget { position: fixed; right: 10px; bottom: 10px; z-index: 100; font: 12px system-ui, sans-serif; padding: 0.25rem 0.6rem;
+            border-radius: 6px; border: 1px solid rgba(127, 127, 127, 0.5); background: rgba(127, 127, 127, 0.15); color: inherit;
+            cursor: pointer; }
+</style>
+</head>
+<body class="locked">
+<form class="lock" id="lock" autocomplete="off">
+  <h1>Protected page</h1>
+  <input type="password" id="pass" placeholder="Passphrase" aria-label="Passphrase" autofocus>
+  <label><input type="checkbox" id="remember"> Remember on this device</label>
+  <button type="submit" id="go">Unlock</button>
+  <div class="msg" id="msg" role="status"></div>
+</form>
+<script src="l.js"></script>
+</body>
+</html>
