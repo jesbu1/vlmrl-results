@@ -4,10 +4,10 @@
   'use strict';
   const say = (t) => { document.querySelector('#msg').textContent = t; document.querySelector('#back').hidden = false; };
   const WHY = { list: 'This GitHub account is not on the list of people for this site. Ask the owner to add you.', expired: 'The sign-in took too long. Try again.',
-    cancelled: 'The sign-in was cancelled.', github: 'GitHub did not answer. Try again.', account: 'This username now belongs to another GitHub account. Ask the owner.' };
+    cancelled: 'The sign-in was cancelled.', github: 'GitHub did not confirm the sign-in. Try again.', secret: 'GitHub does not accept the service\u2019s client secret. The owner has to store it again.', account: 'This username now belongs to another GitHub account. Ask the owner.' };
   const q = new URLSearchParams(location.hash.slice(1));
   history.replaceState(null, '', location.pathname);            // the code does not stay in the address or history
-  if (q.get('error')) { say(WHY[q.get('error')] || 'The sign-in did not work. Try again.'); return; }
+  if (q.get('error')) { say((WHY[q.get('error')] || 'The sign-in did not work. Try again.') + (q.get('why') ? ` (${q.get('why').slice(0, 60)})` : '')); return; }
   const mine = JSON.parse(localStorage.getItem('rs-signin') || 'null');
   localStorage.removeItem('rs-signin');
   if (!mine || !q.get('code')) { say('This sign-in was not started in this browser. Start again from the site.'); return; }
