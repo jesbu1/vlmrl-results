@@ -3,7 +3,7 @@
 (async () => {
   'use strict';
   const say = (t) => { document.querySelector('#msg').textContent = t; document.querySelector('#back').hidden = false; };
-  const WHY = { list: 'This GitHub account is not on the list of people for this site. Ask the owner to add you.', expired: 'The sign-in took too long. Try again.',
+  const WHY = { list: 'This GitHub account cannot sign in here. Ask the owner.', expired: 'The sign-in took too long. Try again.',
     cancelled: 'The sign-in was cancelled.', github: 'GitHub did not confirm the sign-in. Try again.', secret: 'GitHub does not accept the service\u2019s client secret. The owner has to store it again.', account: 'This username now belongs to another GitHub account. Ask the owner.' };
   const q = new URLSearchParams(location.hash.slice(1));
   history.replaceState(null, '', location.pathname);            // the code does not stay in the address or history
@@ -12,7 +12,7 @@
   localStorage.removeItem('rs-signin');
   if (!mine || !q.get('code')) { say('This sign-in was not started in this browser. Start again from the site.'); return; }
   try {
-    const r = await fetch(mine.url + '/auth/token', { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify({ code: q.get('code'), verifier: mine.verifier }) });
+    const r = await fetch(mine.url + '/auth/token', { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify({ code: q.get('code'), verifier: mine.verifier, member: mine.member }) });
     const d = await r.json();
     if (!r.ok) { say(d.message || WHY.expired); return; }
     localStorage.setItem('rs-session', JSON.stringify({ url: mine.url, token: d.token, login: d.login, expires: d.expires }));
